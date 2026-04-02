@@ -1,0 +1,14 @@
+{
+  "habits": {
+    "medical": [],
+    "physical": [],
+    "mental": [],
+    "academic": [],
+    "other": []
+  },
+  "heatmap": {
+    "weeks": [],
+    "columns": [],
+    "data": []
+  }
+}
