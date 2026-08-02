@@ -34,8 +34,6 @@
 - [API Reference](#-api-reference)
 - [Data Model](#-data-model)
 - [Contributing](#-contributing)
-- [License](#-license)
-
 ---
 
 ## 🧭 Overview
