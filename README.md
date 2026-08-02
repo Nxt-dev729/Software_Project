@@ -123,14 +123,14 @@ The problem it solves: recovery and academic progress usually get tracked in dis
 ## 🏗️ Architecture & System Flow
 
 ```
-                                   ┌────────────────────────────┐
-                                   │        Browser (SPA)       │
-                                   │  Frontent/index.html        │
+                                   ┌──────────────────────────────┐
+                                   │        Browser (SPA)         │
+                                   │  Frontent/index.html         │
                                    │  ├─ scripts/main.js (router) │
                                    │  ├─ utilities/store.js       │
-                                   │  ├─ services/api.js  ────────┼──── fetch('/api/...')
+                                   │  ├─ services/api.js─>fetch('/api/...')
                                    │  └─ pages/* + components/*   │
-                                   └───────────────┬─────────────┘
+                                   └───────────────┬──────────────┘
                                                    │ HTTP(S)
                                                    ▼
                           ┌───────────────────────────────────────────────┐
@@ -140,26 +140,26 @@ The problem it solves: recovery and academic progress usually get tracked in dis
                           │  → express-session → passport.session()       │
                           │  → attachUser  → runWithRequestContext(user)  │
                           │                                               │
-                          │  ┌─────────────┐   ┌───────────────────────┐ │
+                          │  ┌──────────────┐   ┌───────────────────────┐ │
                           │  │ Public paths │   │  /api  (requireAuth)  │ │
-                          │  │ /login       │   │  ┌─────────────────┐ │ │
+                          │  │ /login       │   │  ┌──────────────────┐ │ │
                           │  │ /signup      │   │  │ auth             │ │ │
                           │  │ /auth/google │   │  │ bootstrap        │ │ │
                           │  │ /success     │   │  │ dashboard        │ │ │
                           │  │ /failure     │   │  │ achievements     │ │ │
                           │  │ /logout      │   │  │ settings         │ │ │
-                          │  └─────────────┘   │  │ habits           │ │ │
+                          │  └──────────────┘   │  │ habits           │ │ │
                           │                     │  │ physio           │ │ │
                           │  Static assets:     │  │ learning         │ │ │
                           │   authDir (css/js/  │  │ medical          │ │ │
                           │   svg from Auth/)   │  │ therapy          │ │ │
                           │   frontendDir       │  │ feedback         │ │ │
                           │   (Frontent/)       │  │ recovery         │ │ │
-                          │                     │  └─────────────────┘ │ │
+                          │                     │  └──────────────────┘ │ │
                           │  Auth-guard → SPA catch-all → index.html    │ │
                           └───────────────────────┬───────────────────────┘
-                                                   │
-                                                   ▼
+                                                  │
+                                                  ▼
                           ┌───────────────────────────────────────────────┐
                           │      Backend/utils/dataStore.js (file I/O)    │
                           │  Scoped by AsyncLocalStorage request context  │
@@ -424,32 +424,7 @@ Good first contributions: adding a root `package.json`/lockfile, a `.gitignore` 
 
 ---
 
-## 📄 License
 
-This project does not currently include a license file. Consider adding one — the badge above assumes **MIT** as a placeholder:
-
-```
-MIT License
-
-Copyright (c) 2026 Nxt-dev729
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-```
-
-Replace this section with your actual chosen license before distributing.
-
----
 
 <div align="center">
 
